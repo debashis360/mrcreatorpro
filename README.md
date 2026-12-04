@@ -1,1 +1,8 @@
-# mrcreatorpro
+# ConnectHub
+1. Upload index.html to a GitHub repository and enable Settings > Pages > Deploy from branch (main, root).
+2. Deploy server.js and package.json to a Node.js hosting service that supports persistent WebSockets and HTTPS (or your own VPS). Start command: npm start; install command: npm install. Use a single server instance: rooms live in memory.
+3. Open the GitHub Pages website on both laptops, enter the same secure WebSocket URL (wss://your-host), click Connect, enter names and join the same room. Allow microphone access when clicking Mic off.
+4. Select a file and recipient; receiver clicks Accept then Download. Limit 100 MB per file; receiver buffers in memory. Files are not stored by the signaling service.
+5. For networks where STUN alone fails, configure a coturn server with use-auth-secret and set TURN_URL and TURN_SECRET as backend environment variables. Short-lived credentials are issued by the backend. Do not put the shared secret into HTML.
+Local test: npm install; npm start; serve index.html on localhost and connect to ws://localhost:3000. Use two browser tabs or separate devices on a properly secured host. GitHub Pages requires wss://.
+Limitations: initial implementation, not production hardened; no screen sharing, host moderation, transfer cancellation, checksum verification or automatic reconnect. File size is checked, not a cryptographic hash. Public rooms and private membership are live only when server is connected. Voice uses a mesh, so 10 participants may strain slower connections. Test real devices before relying on it. No cloud file storage; TURN may relay encrypted traffic.
